@@ -17,7 +17,7 @@ export function DegreePicker({ options, onSelect, disabled = false }: DegreePick
     <div className="mt-3 space-y-4">
       {categories.map((category, ci) => (
         <div key={category}>
-          <p className="mb-2 text-xs font-medium tracking-wide text-[#9CA3AF] uppercase">
+          <p className="mb-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
             {category}
           </p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -39,13 +39,13 @@ export function DegreePicker({ options, onSelect, disabled = false }: DegreePick
                   whileHover={{ y: -3, transition: { duration: 0.15 } }}
                   whileTap={{ scale: 0.96 }}
                   className={cn(
-                    "flex flex-col items-start gap-1 rounded-xl border border-[#E5E7EB] bg-white px-3 py-2.5 text-left shadow-sm",
-                    "transition-colors duration-200 hover:border-[#4F46E5]/40 hover:bg-[#EEF2FF]/60 hover:shadow-md",
+                    "flex flex-col items-start gap-1 rounded-xl border border-border bg-white px-3 py-2.5 text-left shadow-sm",
+                    "transition-colors duration-200 hover:border-border/40 hover:bg-primary/60 hover:shadow-md",
                     "disabled:pointer-events-none disabled:opacity-50"
                   )}
                 >
                   <span className="text-lg">{option.emoji}</span>
-                  <span className="text-sm leading-snug font-medium text-[#111111]">
+                  <span className="text-sm leading-snug font-medium text-muted-foreground">
                     {option.name}
                   </span>
                 </motion.button>

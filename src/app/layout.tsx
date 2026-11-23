@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
+const sans = localFont({ src: "./fonts/geist-latin.woff2", variable: "--geist", weight: "100 900" });
+const mono = localFont({ src: "./fonts/geist-mono-latin.woff2", variable: "--geist-mono", weight: "100 900" });
 
 export const metadata: Metadata = {
-  title: "CollegeAI — Find the right college for your future",
+  title: "CollegeAI — Explore sourced university records",
   description:
-    "AI-powered guidance for studying in India and abroad. Get personalized college recommendations through natural conversation.",
+    "Explore sourced U.S. university records. Program and admissions coverage is in development.",
   keywords: [
     "college",
     "university",
@@ -29,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable} dark h-full antialiased`}>
       <body className="min-h-full font-sans">{children}</body>
     </html>
   );

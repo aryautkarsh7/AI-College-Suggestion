@@ -24,10 +24,10 @@ export function FollowUpOptions({ options, onSelect, disabled = false }: FollowU
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.96 }}
           className={cn(
-            "inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-4 py-2.5",
-            "text-sm font-medium text-[#111111] shadow-sm",
+            "inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-4 py-2.5",
+            "text-sm font-medium text-muted-foreground shadow-sm",
             "transition-colors duration-200 ease-out",
-            "hover:border-[#4F46E5] hover:bg-[#EEF2FF] hover:text-[#4F46E5]",
+            "hover:border-border hover:bg-primary hover:text-muted-foreground",
             "disabled:pointer-events-none disabled:opacity-50"
           )}
         >

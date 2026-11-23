@@ -53,8 +53,8 @@ export function ExamMultiSelect({ options, onSubmit, disabled = false }: ExamMul
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium shadow-sm transition-all duration-200",
                 isSelected
-                  ? "border-[#4F46E5] bg-[#4F46E5] text-white"
-                  : "border-[#E5E7EB] bg-white text-[#374151] hover:border-[#4F46E5]/40 hover:bg-[#EEF2FF]/60",
+                  ? "border-border bg-primary text-white"
+                  : "border-border bg-white text-muted-foreground hover:border-border/40 hover:bg-primary/60",
                 "disabled:pointer-events-none disabled:opacity-60"
               )}
             >
@@ -82,8 +82,8 @@ export function ExamMultiSelect({ options, onSubmit, disabled = false }: ExamMul
           disabled={disabled || submitted || selected.length === 0}
           onClick={handleSubmit}
           className={cn(
-            "rounded-xl bg-[#4F46E5] px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200",
-            "hover:bg-[#4338CA] active:scale-[0.98]",
+            "rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200",
+            "hover:bg-primary active:scale-[0.98]",
             "disabled:pointer-events-none disabled:opacity-40"
           )}
         >
@@ -93,7 +93,7 @@ export function ExamMultiSelect({ options, onSubmit, disabled = false }: ExamMul
           type="button"
           disabled={disabled || submitted}
           onClick={handleSkip}
-          className="text-sm text-[#9CA3AF] underline-offset-4 hover:text-[#6B7280] hover:underline disabled:pointer-events-none disabled:opacity-40"
+          className="text-sm text-muted-foreground underline-offset-4 hover:text-muted-foreground hover:underline disabled:pointer-events-none disabled:opacity-40"
         >
           I haven&apos;t cleared any exam yet
         </button>

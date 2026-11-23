@@ -11,10 +11,10 @@ interface Blob {
 }
 
 const blobs: Blob[] = [
-  { className: "bg-[#4F46E5]/30", size: 420, left: "-8%", top: "-25%", duration: 18 },
-  { className: "bg-[#8B5CF6]/25", size: 360, left: "55%", top: "-15%", duration: 22 },
-  { className: "bg-[#EC4899]/15", size: 320, left: "70%", top: "35%", duration: 26 },
-  { className: "bg-[#38BDF8]/20", size: 340, left: "5%", top: "40%", duration: 20 },
+  { className: "bg-primary/30", size: 420, left: "-8%", top: "-25%", duration: 18 },
+  { className: "bg-primary/25", size: 360, left: "55%", top: "-15%", duration: 22 },
+  { className: "bg-primary/15", size: 320, left: "70%", top: "35%", duration: 26 },
+  { className: "bg-primary/20", size: 340, left: "5%", top: "40%", duration: 20 },
 ];
 
 // Soft, slowly-drifting colorful blur halo — the Gemini-style "gradient

@@ -10,7 +10,7 @@ export function Hero() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-white px-4 py-1.5 text-sm font-medium text-[#4F46E5] shadow-sm"
+        className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-4 py-1.5 text-sm font-medium text-muted-foreground shadow-sm"
       >
         <GraduationCap size={16} />
         Built for students choosing their next college
@@ -20,22 +20,21 @@ export function Hero() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-        className="text-4xl font-semibold tracking-tight text-[#111111] sm:text-5xl lg:text-6xl"
+        className="text-4xl font-semibold tracking-tight text-muted-foreground sm:text-5xl lg:text-6xl"
       >
-        Choose the right{" "}
-        <span className="bg-gradient-to-r from-[#4F46E5] via-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent">
+        The right{" "}
+        <span className="bg-gradient-to-r from-accent via-accent to-accent bg-clip-text text-transparent">
           college
         </span>{" "}
-        for you
+        . A clearer future.
       </motion.h1>
       <motion.p
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-4 max-w-lg text-lg text-[#6B7280] sm:text-xl"
+        className="mt-4 max-w-lg text-lg text-muted-foreground sm:text-xl"
       >
-        Tell me your degree, entrance exams, and marks — I&apos;ll match you with
-        colleges in India and abroad that actually fit your goals and budget.
+        Search sourced U.S. institution records and ask questions about what the available data can support. Program and admissions coverage is still being built.
       </motion.p>
     </div>
   );

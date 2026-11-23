@@ -15,7 +15,7 @@ export function CollegeRecommendations({ universities, note }: CollegeRecommenda
 
   return (
     <div className="space-y-3">
-      <p className="text-sm font-medium text-[#6B7280]">Colleges to explore</p>
+      <p className="text-sm font-medium text-muted-foreground">Colleges to explore</p>
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         {universities.map((uni, index) => (
           <CollegeCard key={uni.id} university={uni} index={index} />
@@ -26,7 +26,7 @@ export function CollegeRecommendations({ universities, note }: CollegeRecommenda
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: universities.length * 0.06 + 0.2 }}
-          className="flex items-start gap-1.5 rounded-xl bg-[#F5F5F5] px-3 py-2.5 text-xs text-[#6B7280]"
+          className="flex items-start gap-1.5 rounded-xl bg-primary px-3 py-2.5 text-xs text-muted-foreground"
         >
           <Info size={13} className="mt-0.5 shrink-0" />
           <span>{note}</span>

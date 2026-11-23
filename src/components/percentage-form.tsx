@@ -43,11 +43,11 @@ export function PercentageForm({ subjects, onSubmit, disabled = false }: Percent
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.05, duration: 0.25 }}
             className={cn(
-              "flex items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-white px-3.5 py-2.5 shadow-sm transition-colors duration-200",
-              "focus-within:border-[#4F46E5]/40 focus-within:shadow-[0_0_0_3px_rgba(79,70,229,0.08)]"
+              "flex items-center justify-between gap-3 rounded-xl border border-border bg-white px-3.5 py-2.5 shadow-sm transition-colors duration-200",
+              "focus-within:border-border/40 focus-within:shadow-[0_0_0_3px_rgba(27,57,98,0.08)]"
             )}
           >
-            <label className="text-sm text-[#374151]">{subject}</label>
+            <label className="text-sm text-muted-foreground">{subject}</label>
             <div className="flex items-center gap-1">
               <input
                 type="text"
@@ -56,9 +56,9 @@ export function PercentageForm({ subjects, onSubmit, disabled = false }: Percent
                 value={values[subject] ?? ""}
                 onChange={(e) => setValue(subject, e.target.value)}
                 placeholder="—"
-                className="w-14 bg-transparent text-right text-sm font-medium text-[#111111] outline-none placeholder:text-[#D1D5DB]"
+                className="w-14 bg-transparent text-right text-sm font-medium text-muted-foreground outline-none placeholder:text-foreground"
               />
-              <span className="text-sm text-[#9CA3AF]">%</span>
+              <span className="text-sm text-muted-foreground">%</span>
             </div>
           </motion.div>
         ))}
@@ -69,8 +69,8 @@ export function PercentageForm({ subjects, onSubmit, disabled = false }: Percent
         disabled={disabled || submitted || !filled}
         onClick={handleSubmit}
         className={cn(
-          "rounded-xl bg-[#4F46E5] px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200",
-          "hover:bg-[#4338CA] active:scale-[0.98]",
+          "rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200",
+          "hover:bg-primary active:scale-[0.98]",
           "disabled:pointer-events-none disabled:opacity-40"
         )}
       >

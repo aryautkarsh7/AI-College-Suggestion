@@ -30,10 +30,10 @@ export function SuggestionChips({ onChipClick }: SuggestionChipsProps) {
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.97 }}
           className={cn(
-            "inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-white px-4 py-2",
-            "text-sm text-[#6B7280] shadow-sm",
+            "inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-4 py-2",
+            "text-sm text-muted-foreground shadow-sm",
             "transition-colors duration-200 ease-out",
-            "hover:border-[#4F46E5]/30 hover:text-[#4F46E5] hover:shadow-md"
+            "hover:border-border/30 hover:text-muted-foreground hover:shadow-md"
           )}
         >
           <span>{chip.emoji}</span>

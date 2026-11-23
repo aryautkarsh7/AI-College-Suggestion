@@ -59,12 +59,15 @@ export interface University {
   country: string;
   countryFlag: string;
   course: string;
-  type: "Public" | "Private" | "Government" | "Deemed";
+  type: "Public" | "Private" | "Government" | "Deemed" | "Unknown";
   tuitionRange: string;
   matchLevel: "Strong preference match" | "Good preference match" | "Explore further";
   description?: string;
   examsAccepted?: string[];
   nirfRank?: number;
+  sourceUrl?: string;
+  sourceLabel?: string;
+  verifiedAt?: string;
 }
 
 // ─── AI Response Types ───
