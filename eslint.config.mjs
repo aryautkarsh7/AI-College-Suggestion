@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "src/components/ui/modren-and-stunning-hero-section.tsx",
+    "src/components/ui/student-crowd.tsx",
+    "src/components/ui/team-lanyard-rail.tsx",
   ]),
 ]);
 

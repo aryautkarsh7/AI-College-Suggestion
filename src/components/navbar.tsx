@@ -8,6 +8,14 @@ export function Navbar() {
     <Link className="brand" href="/">CollegeAI</Link>
     <div className="nav-links">{[["Discover", "/explore"], ["Counselor", "/chat"]].map(([label, href]) =>
       <Link key={href} aria-current={path === href ? "page" : undefined} href={href}>{label}</Link>)}</div>
-    <Link className="action primary" href="/chat">Get started</Link>
+    <div className="nav-cta flex items-center gap-3">
+      <Link
+        href="/chat?auth=signup"
+        className="text-sm font-medium text-[#3978FF] hover:text-[#6395FF] transition-colors px-2.5 py-1.5 rounded-lg hover:bg-[#3978FF]/10"
+      >
+        Sign up
+      </Link>
+      <Link className="action primary" href="/chat">Get started</Link>
+    </div>
   </nav></header>;
 }

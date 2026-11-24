@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Indian Institute of Technology Bombay",
+    "city": "Mumbai",
+    "state": "Maharashtra"
+  },
+  {
+    "name": "Indian Institute of Technology Delhi",
+    "city": "New Delhi",
+    "state": "Delhi"
+  },
+  {
+    "name": "Indian Institute of Technology Madras",
+    "city": "Chennai",
+    "state": "Tamil Nadu"
+  },
+  {
+    "name": "Indian Institute of Technology Kanpur",
+    "city": "Kanpur",
+    "state": "Uttar Pradesh"
+  },
+  {
+    "name": "Indian Institute of Technology Kharagpur",
+    "city": "Kharagpur",
+    "state": "West Bengal"
+  },
+  {
+    "name": "Birla Institute of Technology and Science Pilani",
+    "city": "Pilani",
+    "state": "Rajasthan"
+  },
+  {
+    "name": "Manipal Academy of Higher Education",
+    "city": "Manipal",
+    "state": "Karnataka"
+  },
+  {
+    "name": "Symbiosis International (Deemed University)",
+    "city": "Pune",
+    "state": "Maharashtra"
+  },
+  {
+    "name": "SVKM's NMIMS",
+    "city": "Mumbai",
+    "state": "Maharashtra"
+  },
+  {
+    "name": "University of Delhi",
+    "city": "New Delhi",
+    "state": "Delhi"
+  },
+  {
+    "name": "Jawaharlal Nehru University",
+    "city": "New Delhi",
+    "state": "Delhi"
+  },
+  {
+    "name": "Banaras Hindu University",
+    "city": "Varanasi",
+    "state": "Uttar Pradesh"
+  },
+  {
+    "name": "University of Mumbai",
+    "city": "Mumbai",
+    "state": "Maharashtra"
+  },
+  {
+    "name": "XLRI Xavier School of Management",
+    "city": "Jamshedpur",
+    "state": "Jharkhand"
+  }
+]

@@ -42,9 +42,10 @@ export function useChat() {
         body: JSON.stringify({ message, context: contextRef.current, payload }),
       });
 
-      if (!res.ok) throw new Error(`Chat request failed with status ${res.status}`);
+      const data = await res.json();
+      if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : "Chat is temporarily unavailable.");
 
-      const { response, updatedContext } = await res.json();
+      const { response, updatedContext } = data;
       contextRef.current = updatedContext;
 
       const delay = response.delay ?? 800;
@@ -65,12 +66,12 @@ export function useChat() {
         resultsNote: response.resultsNote,
       };
       setMessages((prev) => [...prev, aiMessage]);
-    } catch {
+    } catch (error) {
       setIsTyping(false);
       const errorMessage: ChatMessage = {
         id: generateId(),
         role: "ai",
-        content: "Sorry, I couldn't reach CollegeAI just now. Please try again.",
+        content: error instanceof Error ? error.message : "Chat is temporarily unavailable. Please retry.",
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, errorMessage]);

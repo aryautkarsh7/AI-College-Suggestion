@@ -6,6 +6,7 @@ import { Search, MessageCircle } from "lucide-react";
 import { motion, MotionConfig } from "framer-motion";
 import { Navbar } from "@/components/navbar";
 import StudentLanyardSection from "@/components/student-lanyard";
+import { StudentCrowd } from "@/components/ui/student-crowd";
 import { Footer } from "@/components/footer";
 import GatewayFlow from "@/components/ui/gateway-flow";
 import { GlowCard } from "@/components/ui/spotlight-card";
@@ -31,10 +32,11 @@ export default function HomePage() {
   const chat = (q:string) => router.push('/chat?q='+encodeURIComponent(q));
   return <MotionConfig reducedMotion="user"><Navbar/><main>
     <section className="hero"><GatewayFlow density={.5} speed={.5}/>
-      <div className="hero-inner"><h1>Somewhere out there,<br/><span className="tone">your future is waiting.</span></h1>
+      <div className="hero-inner"><h1><span className="sm:whitespace-nowrap">Somewhere out there,</span><br/><span className="tone sm:whitespace-nowrap">your future is waiting.</span></h1>
       <AIChatBox onSubmit={chat} placeholder="Ask about a university…"/>
       <div className="suggestions">{["University of Michigan","University of Washington","University of Chicago"].map(q=><button key={q} onClick={()=>chat(q)}>{q}</button>)}</div>
-      <div className="actions"><Link className="action primary" href="/explore">Explore universities</Link><Link className="action" href="/chat">Ask the counselor</Link></div></div>
+      <div className="actions mb-8 sm:mb-12"><Link className="action navy" href="/explore">Explore universities</Link><Link className="action" href="/chat">Ask the counselor</Link></div></div>
+      <StudentCrowd/>
     </section>
     <div className="university-marquee-container" aria-label="University websites">
       <div className="university-marquee-track">

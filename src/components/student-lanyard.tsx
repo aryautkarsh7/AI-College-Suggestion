@@ -109,7 +109,7 @@ export default function StudentLanyardSection() {
           href="/chat"
           className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black shadow-sm outline-none transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
         >
-          <span aria-hidden="true" className="size-2 rounded-full bg-[#3DDC97] animate-pulse" />
+          <span aria-hidden="true" className="size-2 rounded-full bg-[var(--success)] animate-pulse" />
           Ask the counselor
         </Link>
       }
