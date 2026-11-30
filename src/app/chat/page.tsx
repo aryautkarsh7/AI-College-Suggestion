@@ -1,11 +1,96 @@
 "use client";
+
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { AIChatBox } from "@/components/ai-chat-box";
 import { ChatMessage, TypingIndicator } from "@/components/chat-message";
 import { useChat } from "@/hooks/use-chat";
-function Content(){const router=useRouter(),params=useSearchParams();const {messages,isTyping,sendMessage}=useChat();const [input,setInput]=useState("");const initial=useRef(false),end=useRef<HTMLDivElement>(null);useEffect(()=>{const q=params.get("q");if(q&&!initial.current){initial.current=true;sendMessage(q);router.replace("/chat")}},[params,sendMessage,router]);useEffect(()=>{end.current?.scrollIntoView({behavior:"smooth"})},[messages,isTyping]);return <div className="flex min-h-screen flex-col bg-background text-white"><Navbar/><main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-5 py-8 sm:px-8"><div className="border-b border-white/10 pb-6"><Link href="/" className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-white"><ArrowLeft size={14}/> Back to home</Link><div className="mt-5 flex items-center gap-3"><div className="grid h-11 w-11 place-items-center rounded-xl border border-border/25 bg-primary/15 text-muted-foreground"><MessageCircle size={21}/></div><div><h1 className="text-2xl font-semibold tracking-tight">CollegeAI counselor</h1><p className="text-xs text-muted-foreground">Source-grounded U.S. institution research</p></div></div></div>{messages.length===0?<div className="flex flex-1 flex-col items-center justify-center py-20 text-center"><div className="grid h-15 w-15 place-items-center rounded-2xl border border-border/30 bg-primary/10 text-muted-foreground"><MessageCircle size={30}/></div><h2 className="mt-7 text-3xl font-semibold tracking-tight">Where would you like to begin?</h2><p className="mt-3 max-w-lg text-sm leading-7 text-muted-foreground">Ask about a named U.S. institution. The counselor only uses retrieved records and will flag information it cannot verify.</p><div className="mt-6 flex items-center gap-2 text-xs text-muted-foreground"><ShieldCheck size={14}/> No invented admissions facts</div></div>:<div className="flex-1 space-y-7 py-8">{messages.map(m=><ChatMessage key={m.id} message={m}/>)}{isTyping&&<TypingIndicator/>}<div ref={end}/></div>}<div className="sticky bottom-0 border-t border-white/10 bg-background/95 py-4 backdrop-blur-xl"><AIChatBox compact value={input} onChange={setInput} onSubmit={sendMessage} placeholder="Ask about a U.S. institution…"/><p className="mt-2 text-center text-[11px] text-muted-foreground">Admissions, fees and programs remain unverified unless a source is shown.</p></div></main></div>}
-export default function ChatPage(){return <Suspense fallback={<div className="min-h-screen bg-background"/>}><Content/></Suspense>}
+
+const STARTERS = [
+  "Help me find engineering colleges",
+  "Which colleges are in Karnataka?",
+  "What should I study after school?",
+];
+
+function Content() {
+  const router = useRouter();
+  const params = useSearchParams();
+  const { messages, isTyping, sendMessage } = useChat();
+  const [input, setInput] = useState("");
+  const initial = useRef(false);
+  const end = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const q = params.get("q");
+    if (q && !initial.current) {
+      initial.current = true;
+      sendMessage(q);
+      router.replace("/chat");
+    }
+  }, [params, sendMessage, router]);
+
+  useEffect(() => {
+    if (messages.length) end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, isTyping]);
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Navbar />
+      <main className="frame counselor-page">
+        <Link href="/" className="counselor-back"><ArrowLeft size={15} /> Back to home</Link>
+        <div className="counselor-layout">
+          <aside className="counselor-intro">
+            <p className="eyebrow">01 / The counselor</p>
+            <h1>Start with a question.<br /><span>Find your direction.</span></h1>
+            <p>Tell us what you want to study. We’ll help you explore the institution records we can source, one question at a time.</p>
+            <Link href="/explore" className="counselor-directory-link">Browse the directory <ArrowUpRight size={16} /></Link>
+            <div className="counselor-source-note">
+              <span>ABOUT THE ANSWERS</span>
+              <p>College details are shown with sources. Fees, programs, and admissions information are marked unavailable until verified.</p>
+            </div>
+          </aside>
+
+          <section className="counselor-thread" aria-label="CollegeAI conversation">
+            <header className="counselor-thread-head">
+              <span>COLLEGEAI / COUNSELOR</span>
+              <span>Source-backed research</span>
+            </header>
+            <div className="counselor-messages">
+              {messages.length === 0 ? (
+                <div className="counselor-empty">
+                  <span className="counselor-index">01 — OPEN CONVERSATION</span>
+                  <h2>Where would you<br />like to begin?</h2>
+                  <p>Ask about a college, a field of study, or a place. Try one of these to start:</p>
+                  <div className="counselor-starters">
+                    {STARTERS.map((prompt, i) => (
+                      <button key={prompt} type="button" onClick={() => sendMessage(prompt)}>
+                        <span>0{i + 1}</span>{prompt}<ArrowUpRight size={16} />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="counselor-transcript">
+                  {messages.map((m) => <ChatMessage key={m.id} message={m} />)}
+                  {isTyping && <TypingIndicator />}
+                  <div ref={end} />
+                </div>
+              )}
+            </div>
+            <div className="counselor-composer">
+              <AIChatBox compact value={input} onChange={setInput} onSubmit={sendMessage} placeholder="Ask about a college or what to study…" />
+              <p>Check admissions, fees, and programs with the institution before applying.</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default function ChatPage() {
+  return <Suspense fallback={<div className="min-h-screen bg-background" />}><Content /></Suspense>;
+}

@@ -9,13 +9,7 @@ export function Navbar() {
     <div className="nav-links">{[["Discover", "/explore"], ["Counselor", "/chat"]].map(([label, href]) =>
       <Link key={href} aria-current={path === href ? "page" : undefined} href={href}>{label}</Link>)}</div>
     <div className="nav-cta flex items-center gap-3">
-      <Link
-        href="/chat?auth=signup"
-        className="nav-signup text-sm font-medium transition-colors px-2.5 py-1.5 rounded-lg"
-      >
-        Sign up
-      </Link>
-      <Link className="action primary" href="/chat">Get started</Link>
+      <Link className="action primary" href="/chat">Ask the counselor</Link>
     </div>
   </nav></header>;
 }

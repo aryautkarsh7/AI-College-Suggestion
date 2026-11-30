@@ -1,5 +1,32 @@
 "use client";
+
 import { Badge } from "./ui/modules";
 import type { University } from "@/lib/types";
-import { ArrowUpRight, MapPin, ShieldCheck } from "lucide-react";
-export function CollegeCard({university}: {university:University;index?:number}) {return <article className="rounded-2xl border border-white/10 bg-card p-6 transition hover:border-border/40"><div className="flex items-start justify-between gap-4"><div><p className="mb-3 text-[11px] font-medium tracking-[.15em] text-muted-foreground">INSTITUTION RECORD</p><h3 className="text-lg font-semibold tracking-tight text-foreground">{university.name}</h3><p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground"><MapPin size={14}/>{university.location}, {university.country}</p></div></div><div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/10 pt-5 text-xs"><div><span className="text-muted-foreground">Program details</span><p className="mt-1 text-foreground"><Badge>Unavailable</Badge></p></div><div><span className="text-muted-foreground">Tuition & admissions</span><p className="mt-1 text-foreground"><Badge>Unavailable</Badge></p></div></div><div className="mt-6 flex items-center justify-between gap-3"><span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground"><ShieldCheck size={13}/> Retrieved {university.verifiedAt??"from directory"}</span>{university.sourceUrl&&<a href={university.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-white">View source <ArrowUpRight size={15}/></a>}</div></article>}
+import { ArrowUpRight, MapPin } from "lucide-react";
+
+export function CollegeCard({ university }: { university: University; index?: number }) {
+  return (
+    <article className="record-card">
+      <div className="record-card-head">
+        <span>INSTITUTION RECORD</span>
+        <span>{university.country}</span>
+      </div>
+      <div className="record-card-main">
+        <h3>{university.name}</h3>
+        <p><MapPin size={14} aria-hidden="true" />{university.location}</p>
+      </div>
+      <dl className="record-card-data">
+        <div><dt>Programs</dt><dd><Badge>Unavailable</Badge></dd></div>
+        <div><dt>Fees & admissions</dt><dd><Badge>Unavailable</Badge></dd></div>
+      </dl>
+      <div className="record-card-foot">
+        <span>{university.verifiedAt ? `Retrieved ${university.verifiedAt}` : "Directory record"}</span>
+        {university.sourceUrl && (
+          <a href={university.sourceUrl} target="_blank" rel="noopener noreferrer">
+            View source <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
