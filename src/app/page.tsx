@@ -6,6 +6,7 @@ import { Search, MessageCircle } from "lucide-react";
 import { motion, MotionConfig } from "framer-motion";
 import { Navbar } from "@/components/navbar";
 import StudentLanyardSection from "@/components/student-lanyard";
+import JournalSpreadCarousel, { type JournalSpread } from "@/components/ui/journal-spread-carousel";
 import { StudentCrowd } from "@/components/ui/student-crowd";
 import { Footer } from "@/components/footer";
 import GatewayFlow from "@/components/ui/gateway-flow";
@@ -25,6 +26,15 @@ const UNIVERSITIES = [
 
 const MARQUEE_SET = [...UNIVERSITIES, ...UNIVERSITIES];
 const MARQUEE_ITEMS = [...MARQUEE_SET, ...MARQUEE_SET];
+
+const STUDENT_PAGES: JournalSpread[] = [
+  { id: "piyush", name: "Piyush", college: "IIT Delhi", year: "2024", field: "Engineering", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=720&h=900&fit=crop&crop=face" },
+  { id: "ira", name: "Ira Menon", college: "Manipal Academy of Higher Education", year: "2024", field: "Computer Science", image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=720&h=900&fit=crop&crop=face" },
+  { id: "ananya", name: "Ananya Das", college: "IIT Bombay", year: "2025", field: "Engineering", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=720&h=900&fit=crop&crop=face" },
+  { id: "rohan", name: "Rohan Patel", college: "Symbiosis International University", year: "2023", field: "Design", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=720&h=900&fit=crop&crop=face" },
+  { id: "meera", name: "Meera Krishnan", college: "NMIMS", year: "2024", field: "Commerce", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=720&h=900&fit=crop&crop=face" },
+  { id: "arjun", name: "Arjun Nair", college: "BITS Pilani", year: "2025", field: "Data Science", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=720&h=900&fit=crop&crop=face" },
+];
 
 export default function HomePage() {
   const router = useRouter();
@@ -64,6 +74,10 @@ export default function HomePage() {
       </div>
     </div>
     <div className="frame">
+    <section className="section journal-section" aria-labelledby="journal-heading">
+      <div className="journal-intro"><div><p className="eyebrow">Student journal / Vol. 01</p><h2 id="journal-heading">The pages<br/><span className="tone">we opened.</span></h2></div><div><p>Every new chapter starts with a name, a campus, and a year worth remembering.</p><span>Illustrative student profiles and stock portraits. These are not verified admissions or testimonials.</span></div></div>
+      <JournalSpreadCarousel spreads={STUDENT_PAGES} title="The pages we opened"/>
+    </section>
     <section className="section">
       <StudentLanyardSection/>
     </section>
