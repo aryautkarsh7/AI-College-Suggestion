@@ -11,7 +11,7 @@ export function Navbar() {
     <div className="nav-cta flex items-center gap-3">
       <Link
         href="/chat?auth=signup"
-        className="text-sm font-medium text-[#3978FF] hover:text-[#6395FF] transition-colors px-2.5 py-1.5 rounded-lg hover:bg-[#3978FF]/10"
+        className="nav-signup text-sm font-medium transition-colors px-2.5 py-1.5 rounded-lg"
       >
         Sign up
       </Link>

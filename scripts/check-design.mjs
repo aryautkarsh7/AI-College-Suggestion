@@ -5,7 +5,7 @@ function check(dir) {
     const file = join(dir, entry.name);
     if (entry.isDirectory()) check(file);
     else if (/\.(tsx?|css)$/.test(file) && !file.endsWith("globals.css")) {
-      if (["ai-chat-box.tsx", "navbar.tsx", "modren-and-stunning-hero-section.tsx"].some(name => file.endsWith(name))) continue;
+      if (file.endsWith("modren-and-stunning-hero-section.tsx")) continue;
       if (/#[\da-f]{3,8}\b|\b(?:bg|text|border)-(?:purple|violet|indigo)-\d+|aurora-hero/i.test(readFileSync(file,"utf8"))) throw Error("Legacy visual token in "+file);
     }
   }
